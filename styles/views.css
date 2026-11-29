@@ -1,0 +1,753 @@
+/* Home screen */
+.hero-pass-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  color: #FFFFFF;
+  background: linear-gradient(140deg, var(--ptit-red) 0%, var(--ptit-red-dark) 58%, var(--ptit-navy) 100%);
+  box-shadow: var(--shadow-red);
+  overflow: hidden;
+}
+
+.hero-pass-card::before {
+  content: '';
+  position: absolute;
+  top: -36px;
+  right: -30px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.hero-pass-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hero-student-name {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 2px 0 3px;
+}
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 11.5px;
+  opacity: 0.92;
+}
+
+.hero-status-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hero-actions {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.hero-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 10px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: transform 0.15s ease;
+}
+
+.hero-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.hero-btn:active {
+  transform: scale(0.97);
+}
+
+.hero-btn-white {
+  background: #FFFFFF;
+  color: var(--ptit-red-dark);
+}
+
+.hero-btn-glass {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.quick-tile {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 11px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.quick-tile:hover {
+  border-color: var(--ptit-red-border);
+}
+
+.quick-tile:active {
+  transform: scale(0.96);
+}
+
+.quick-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quick-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.zone-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.zone-mini-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+
+.zone-mini-card:hover {
+  border-color: var(--ptit-red-border);
+}
+
+.zone-mini-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 4px;
+}
+
+.zone-mini-count {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--green-main);
+}
+
+.zone-mini-count.is-busy {
+  color: var(--amber-main);
+}
+
+.zone-mini-count.is-full {
+  color: var(--ptit-red);
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: 99px;
+  background: #E5E7EB;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+
+/* HanoiBus-style Virtual QR Card & Gate Scanner */
+.hanoibus-card {
+  background: #FFFFFF;
+  border-radius: 22px;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.hanoibus-card-banner {
+  background: linear-gradient(125deg, var(--ptit-red) 0%, var(--ptit-red-dark) 100%);
+  color: #FFFFFF;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hanoibus-banner-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.92;
+}
+
+.hanoibus-banner-sub {
+  font-size: 14px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.hanoibus-identity {
+  padding: 14px 15px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: linear-gradient(180deg, #FFF7F7 0%, #FFFFFF 100%);
+  border-bottom: 1px dashed var(--border-medium);
+}
+
+.student-photo-box {
+  width: 64px;
+  height: 78px;
+  border-radius: 12px;
+  border: 2px solid var(--ptit-red-border);
+  background: #FFF1F0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.student-photo-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--ptit-red);
+  color: #FFFFFF;
+  font-size: 8.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 2px 0;
+}
+
+.hanoibus-info-grid {
+  flex: 1;
+  min-width: 0;
+}
+
+.hanoibus-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.hanoibus-detail-line {
+  font-size: 11.5px;
+  color: var(--ink-secondary);
+  margin-top: 3px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hanoibus-qr-stage {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: background 0.2s ease;
+}
+
+.hanoibus-qr-stage.is-bright {
+  background: #FFFFFF;
+  box-shadow: inset 0 0 0 2px var(--ptit-red);
+}
+
+.qr-frame {
+  position: relative;
+  padding: 12px;
+  background: #FFFFFF;
+  border: 2px solid var(--ptit-red);
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(222, 34, 26, 0.12);
+}
+
+.qr-canvas-box {
+  width: 196px;
+  height: 196px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-canvas-box canvas {
+  width: 196px;
+  height: 196px;
+  image-rendering: pixelated;
+}
+
+.qr-token-code {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  letter-spacing: 0.06em;
+}
+
+.qr-countdown-wrap {
+  width: 100%;
+  max-width: 260px;
+  margin-top: 10px;
+}
+
+.qr-countdown-text {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.qr-action-pair {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Dark Gate QR Scanner Viewfinder (HanoiBus gate scan mode) */
+.scanner-box {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0F1422;
+  color: #FFFFFF;
+  height: 312px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 34px;
+  border: 1px solid #26314A;
+}
+
+.scanner-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.88;
+}
+
+.scanner-sim-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(222, 34, 26, 0.18), transparent 62%),
+    linear-gradient(180deg, #161E31 0%, #0B0F1A 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scanner-reticle {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  z-index: 2;
+}
+
+.reticle-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-color: var(--ptit-red);
+  border-style: solid;
+}
+
+.rc-tl { top: 0; left: 0; border-width: 4px 0 0 4px; border-top-left-radius: 10px; }
+.rc-tr { top: 0; right: 0; border-width: 4px 4px 0 0; border-top-right-radius: 10px; }
+.rc-bl { bottom: 0; left: 0; border-width: 0 0 4px 4px; border-bottom-left-radius: 10px; }
+.rc-br { bottom: 0; right: 0; border-width: 0 4px 4px 0; border-bottom-right-radius: 10px; }
+
+.scanner-laser {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #FF4D45, #FFFFFF, #FF4D45, transparent);
+  box-shadow: 0 0 12px rgba(222, 34, 26, 0.9);
+  animation: scanBeam 2.2s ease-in-out infinite;
+}
+
+@keyframes scanBeam {
+  0%, 100% { top: 14px; }
+  50% { top: 172px; }
+}
+
+.scanner-caption {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  right: 14px;
+  text-align: center;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.88);
+  z-index: 3;
+  background: rgba(11, 15, 26, 0.72);
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+/* AI Camera Simulation Screen */
+.ai-server-bar {
+  background: var(--ptit-navy);
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.ai-camera-wrapper {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0D1321;
+  border: 1px solid #24304A;
+}
+
+.ai-camera-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(13, 19, 33, 0.92);
+  color: #E5E7EB;
+  font-size: 11px;
+  font-family: var(--font-mono);
+}
+
+.ai-camera-canvas {
+  width: 100%;
+  height: 220px;
+  display: block;
+}
+
+.ai-camera-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #131B2E;
+  color: #D1D5DB;
+  font-size: 11px;
+}
+
+.slot-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--ink-secondary);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.slot-cell {
+  border-radius: 8px;
+  padding: 7px 2px;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  border: 1px solid transparent;
+  transition: transform 0.14s ease;
+}
+
+.slot-cell.is-empty {
+  background: var(--green-soft);
+  color: var(--green-main);
+  border-color: var(--green-border);
+}
+
+.slot-cell.is-occupied {
+  background: #F3F4F6;
+  color: #6B7280;
+  border-color: #E5E7EB;
+}
+
+.slot-cell.is-mine {
+  background: var(--ptit-red);
+  color: #FFFFFF;
+  border-color: var(--ptit-red-dark);
+}
+
+/* Ticket Marketplace */
+.ticket-package-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: var(--shadow-xs);
+}
+
+.ticket-package-card.is-priority {
+  border-color: #FDE68A;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 100%);
+}
+
+.ticket-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ticket-price {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ptit-red);
+}
+
+.ticket-price-old {
+  font-size: 12px;
+  color: var(--ink-subtle);
+  text-decoration: line-through;
+  margin-right: 6px;
+}
+
+/* Face Biometric Registration (PTIT Library style) */
+.face-terminal-card {
+  background: linear-gradient(160deg, #141B2D 0%, #24131B 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.face-oval-stage {
+  margin: 12px auto;
+  width: 190px;
+  height: 226px;
+  border-radius: 95px / 113px;
+  border: 3px dashed rgba(255, 255, 255, 0.45);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.face-oval-stage.is-scanning {
+  border-style: solid;
+  border-color: #FACC15;
+  box-shadow: 0 0 26px rgba(250, 204, 21, 0.25);
+}
+
+.face-oval-stage.is-verified {
+  border-style: solid;
+  border-color: #22C55E;
+  box-shadow: 0 0 26px rgba(34, 197, 94, 0.28);
+}
+
+.face-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.face-mesh-overlay {
+  position: relative;
+  z-index: 2;
+  width: 140px;
+  height: 170px;
+}
+
+.step-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.step-pill {
+  padding: 7px 6px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.step-pill.is-done {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.55);
+  color: #86EFAC;
+}
+
+.step-pill.is-current {
+  background: rgba(222, 34, 26, 0.35);
+  border-color: #F87171;
+  color: #FFFFFF;
+}
+
+/* History & list items */
+.list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.list-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.list-row:first-child {
+  padding-top: 0;
+}
+
+.list-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.list-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.list-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.list-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.alert-box {
+  border-radius: 14px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.alert-box svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.alert-amber {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: #78350F;
+}
+
+.alert-green {
+  background: var(--green-soft);
+  border: 1px solid var(--green-border);
+  color: #14532D;
+}
+
+.alert-red {
+  background: var(--ptit-red-soft);
+  border: 1px solid var(--ptit-red-border);
+  color: var(--ptit-red-deeper);
+}
+
+.alert-blue {
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: #1E3A8A;
+}
