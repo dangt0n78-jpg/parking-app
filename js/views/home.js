@@ -3,14 +3,19 @@ import { formatDateVN, VEHICLE_TYPES } from '../data.js';
 import { store } from '../store.js';
 import { aiServer } from '../ai-server.js';
 import { escapeHtml } from '../utils.js';
+import { renderActivityItem, bindActivityItemClicks } from './activity.js';
 
 export function renderHomeView(app) {
-  const { student, priority, parkingSession, logs } = store.state;
+  const { student, priority, parkingSession, logs, activityAutoSim } = store.state;
   const activeTicket = store.getActiveTicket();
   const remainingDays = store.getRemainingDays(activeTicket);
   const globalStats = aiServer.getGlobalStats();
   const vehicleObj = VEHICLE_TYPES.find((v) => v.id === student.vehicleType) || VEHICLE_TYPES[0];
   const faceReady = store.hasPaidFaceAccess();
+  const scopeFilter = app.homeActivityScope || 'all';
+  const visibleLogs = logs
+    .filter((l) => (scopeFilter === 'all' ? true : l.scope === scopeFilter))
+    .slice(0, 4);
 
   return `
     <section class="hero-pass-card">
@@ -124,46 +129,44 @@ export function renderHomeView(app) {
     </section>
 
     <div class="section-header">
-      <h2 class="section-title">Hoạt động gần đây</h2>
-      <button type="button" class="section-link" data-action="go-tab" data-tab="profile">Xem tất cả</button>
+      <div style="display: flex; align-items: center; gap: 7px;">
+        <h2 class="section-title">Hoạt động gần đây</h2>
+        <span class="badge ${activityAutoSim ? 'badge-green' : 'badge-dark'}">
+          ${activityAutoSim ? '<span class="live-pulse"></span><span>Mô phỏng</span>' : '<span>Tạm dừng</span>'}
+        </span>
+      </div>
+      <button type="button" class="section-link" data-action="go-tab" data-tab="activity">Xem chi tiết</button>
     </div>
 
     <section class="card">
-      ${
-        logs.slice(0, 3).length === 0
-          ? `<div class="text-sm text-muted">Chưa có hoạt động nào được ghi nhận.</div>`
-          : logs
-              .slice(0, 3)
-              .map((log) => {
-                const iconBg =
-                  log.type === 'entry'
-                    ? 'background: #ECFDF3; color: #15803D;'
-                    : log.type === 'exit'
-                      ? 'background: #EFF6FF; color: #1D4ED8;'
-                      : log.type === 'face'
-                        ? 'background: #FFFBEB; color: #B45309;'
-                        : 'background: #FFF1F0; color: #DE221A;';
-                const iconName =
-                  log.type === 'face'
-                    ? 'face'
-                    : log.type === 'payment'
-                      ? 'creditCard'
-                      : log.type === 'priority'
-                        ? 'shield'
-                        : 'qr';
-                return `
-                  <div class="list-row">
-                    <span class="list-icon" style="${iconBg}">${icon(iconName)}</span>
-                    <div class="list-content">
-                      <div class="list-title">${escapeHtml(log.title)}</div>
-                      <div class="list-sub">${escapeHtml(log.detail)}</div>
-                      <div class="text-xs text-muted" style="margin-top: 2px;">${escapeHtml(log.timeLabel)}</div>
-                    </div>
-                  </div>
-                `;
-              })
-              .join('')
-      }
+      <div class="activity-sim-toolbar">
+        <div class="chip-row">
+          <button type="button" class="chip ${scopeFilter === 'all' ? 'is-active' : ''}" data-home-scope="all">Tất cả</button>
+          <button type="button" class="chip ${scopeFilter === 'mine' ? 'is-active' : ''}" data-home-scope="mine">Của tôi</button>
+          <button type="button" class="chip ${scopeFilter === 'campus' ? 'is-active' : ''}" data-home-scope="campus">Toàn bãi</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="homeSimActivityBtn" title="Thêm 1 hoạt động mô phỏng">
+          ${icon('plus')}
+          <span>Mô phỏng</span>
+        </button>
+      </div>
+
+      <div class="activity-timeline">
+        ${
+          visibleLogs.length === 0
+            ? `<div class="text-sm text-muted">Chưa có hoạt động nào trong nhóm này.</div>`
+            : visibleLogs.map(renderActivityItem).join('')
+        }
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px solid #E5E9F2;">
+        <button type="button" class="text-xs fw-bold" id="homeToggleAutoActivityBtn" style="color: ${activityAutoSim ? '#15803D' : '#6B7280'};">
+          ${activityAutoSim ? 'Tự động cập nhật: Đang bật' : 'Tự động cập nhật: Đang tắt'}
+        </button>
+        <button type="button" class="text-xs fw-bold" data-action="go-tab" data-tab="activity" style="color: #DE221A;">
+          Mở nhật ký đầy đủ (${logs.length})
+        </button>
+      </div>
     </section>
   `;
 }
@@ -181,4 +184,29 @@ export function bindHomeEvents(root, app) {
       app.navigate('parking');
     });
   });
+
+  root.querySelectorAll('[data-home-scope]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      app.homeActivityScope = btn.dataset.homeScope;
+      app.render();
+    });
+  });
+
+  const simBtn = root.querySelector('#homeSimActivityBtn');
+  if (simBtn) {
+    simBtn.addEventListener('click', () => {
+      const ev = store.simulateActivityEvent('auto');
+      app.showToast(`Hoạt động mới: ${ev.title}`, 'success');
+    });
+  }
+
+  const toggleAutoBtn = root.querySelector('#homeToggleAutoActivityBtn');
+  if (toggleAutoBtn) {
+    toggleAutoBtn.addEventListener('click', () => {
+      const on = store.toggleActivityAutoSim();
+      app.showToast(on ? 'Đã bật mô phỏng hoạt động gần đây' : 'Đã tạm dừng mô phỏng hoạt động', 'success');
+    });
+  }
+
+  bindActivityItemClicks(root, app);
 }

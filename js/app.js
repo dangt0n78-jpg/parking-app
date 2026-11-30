@@ -13,6 +13,7 @@ import { renderTicketsView, bindTicketsEvents } from './views/tickets.js';
 import { renderAiParkingView, bindAiParkingEvents, drawAiCameraIfPresent } from './views/ai-parking.js';
 import { renderFaceGateView, bindFaceGateEvents } from './views/face-gate.js';
 import { renderProfileView, bindProfileEvents } from './views/profile.js';
+import { renderActivityView, bindActivityEvents } from './views/activity.js';
 import { escapeHtml, getInitials } from './utils.js';
 
 class PtitParkingApp {
@@ -24,11 +25,14 @@ class PtitParkingApp {
     this.lastQrSlot = getQrCycleInfo().slot;
     this.ticketFilter = 'all';
     this.selectedZoneId = 'A1';
+    this.homeActivityScope = 'all';
+    this.activityFilter = 'all';
     this.faceCaptureStep = store.state.faceAuth.registered ? 3 : 0;
     this.qrCameraActive = false;
     this.faceCameraActive = false;
     this.activeStream = null;
     this.qrTimer = null;
+    this.activityTimer = null;
 
     this.mainEl = document.getElementById('appMain');
     this.modalBackdrop = document.getElementById('modalBackdrop');
@@ -44,7 +48,7 @@ class PtitParkingApp {
 
     store.subscribe(() => {
       this.updateTopbar();
-      if (this.activeTab === 'home') this.render();
+      if (this.activeTab === 'home' || this.activeTab === 'activity') this.render();
     });
 
     aiServer.subscribe(() => {
@@ -121,6 +125,7 @@ class PtitParkingApp {
     });
 
     if (!this.mainEl) return;
+    const prevScrollTop = this.mainEl.scrollTop;
 
     if (this.activeTab === 'home') {
       this.mainEl.innerHTML = renderHomeView(this);
@@ -139,35 +144,48 @@ class PtitParkingApp {
       this.mainEl.innerHTML = renderFaceGateView(this);
       bindFaceGateEvents(this.mainEl, this);
       this.attachActiveVideo();
+    } else if (this.activeTab === 'activity') {
+      this.mainEl.innerHTML = renderActivityView(this);
+      bindActivityEvents(this.mainEl, this);
     } else if (this.activeTab === 'profile') {
       this.mainEl.innerHTML = renderProfileView();
       bindProfileEvents(this.mainEl, this);
     }
+
+    this.mainEl.scrollTop = prevScrollTop;
   }
 
   startTimers() {
-    if (this.qrTimer) return;
-    this.qrTimer = window.setInterval(() => {
-      if (this.activeTab !== 'qr' || this.qrSubTab !== 'card') return;
-      const activeTicket = store.getActiveTicket();
-      if (!activeTicket) return;
+    if (!this.qrTimer) {
+      this.qrTimer = window.setInterval(() => {
+        if (this.activeTab !== 'qr' || this.qrSubTab !== 'card') return;
+        const activeTicket = store.getActiveTicket();
+        if (!activeTicket) return;
 
-      const { slot, remaining } = getQrCycleInfo();
-      const valEl = document.getElementById('qrCountdownVal');
-      const barEl = document.getElementById('qrCountdownBar');
-      if (valEl) valEl.textContent = `${remaining} giây`;
-      if (barEl) barEl.style.width = `${Math.round((remaining / 30) * 100)}%`;
+        const { slot, remaining } = getQrCycleInfo();
+        const valEl = document.getElementById('qrCountdownVal');
+        const barEl = document.getElementById('qrCountdownBar');
+        if (valEl) valEl.textContent = `${remaining} giây`;
+        if (barEl) barEl.style.width = `${Math.round((remaining / 30) * 100)}%`;
 
-      if (slot !== this.lastQrSlot) {
-        this.lastQrSlot = slot;
-        const canvas = document.getElementById('dynamicQrCanvas');
-        if (canvas) {
-          const payload = buildDynamicQrPayload(activeTicket, store.state.student, slot, this.qrManualNonce);
-          canvas.setAttribute('data-payload', payload);
-          drawQrCanvasIfPresent();
+        if (slot !== this.lastQrSlot) {
+          this.lastQrSlot = slot;
+          const canvas = document.getElementById('dynamicQrCanvas');
+          if (canvas) {
+            const payload = buildDynamicQrPayload(activeTicket, store.state.student, slot, this.qrManualNonce);
+            canvas.setAttribute('data-payload', payload);
+            drawQrCanvasIfPresent();
+          }
         }
-      }
-    }, 1000);
+      }, 1000);
+    }
+
+    if (!this.activityTimer) {
+      this.activityTimer = window.setInterval(() => {
+        if (!store.state.activityAutoSim) return;
+        store.simulateActivityEvent('auto');
+      }, 6500);
+    }
   }
 
   async toggleQrCamera() {

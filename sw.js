@@ -18,6 +18,7 @@ const ASSETS = [
   './js/views/ai-parking.js',
   './js/views/face-gate.js',
   './js/views/profile.js',
+  './js/views/activity.js',
   './js/app.js',
   './assets/icon-192.svg',
   './assets/icon-512.svg',

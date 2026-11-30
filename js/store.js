@@ -8,6 +8,147 @@ function addDays(baseDate, days) {
   return d;
 }
 
+function inferMethodBadge(type) {
+  switch (type) {
+    case 'face':
+      return 'Khuôn mặt';
+    case 'payment':
+      return 'VietQR';
+    case 'priority':
+      return 'Phòng CTSV';
+    case 'ai':
+      return 'Camera AI';
+    default:
+      return 'QR động';
+  }
+}
+
+function normalizeLog(log) {
+  return {
+    id: log.id || `LOG-${Date.now()}`,
+    type: log.type || 'entry',
+    scope: log.scope || 'mine',
+    methodBadge: log.methodBadge || inferMethodBadge(log.type),
+    title: log.title || 'Hoạt động gửi xe',
+    detail: log.detail || '',
+    zoneId: log.zoneId || 'A1',
+    slotCode: log.slotCode || '',
+    plate: log.plate || '',
+    timeLabel: log.timeLabel || 'Vừa xong',
+    isNew: Boolean(log.isNew)
+  };
+}
+
+const CAMPUS_SIM_TEMPLATES = {
+  qr: [
+    {
+      type: 'entry',
+      methodBadge: 'QR động',
+      title: 'Sinh viên B23DCAT045 vào Khu A1',
+      detail: 'Quét thẻ QR động kiểu HanoiBus | Biển số 29E1-714.22 | Ô A1-15',
+      zoneId: 'A1',
+      slotCode: 'A1-15',
+      plate: '29E1-714.22'
+    },
+    {
+      type: 'exit',
+      methodBadge: 'QR động',
+      title: 'Sinh viên B22DCCN214 ra cổng Khu A2',
+      detail: 'Quét thẻ QR 30s tại barrier | Giải phóng ô A2-09 | Biển số 29P1-308.64',
+      zoneId: 'A2',
+      slotCode: 'A2-09',
+      plate: '29P1-308.64'
+    },
+    {
+      type: 'entry',
+      methodBadge: 'QR động',
+      title: 'Sinh viên B24DCDT112 vào Khu B1',
+      detail: 'Vé tuần sinh viên | Xe đạp điện | Camera ghi nhận ô B1-07',
+      zoneId: 'B1',
+      slotCode: 'B1-07',
+      plate: 'Xe đạp điện'
+    }
+  ],
+  face: [
+    {
+      type: 'face',
+      methodBadge: 'Khuôn mặt',
+      title: 'Sinh viên B22DCVT089 qua cổng bằng khuôn mặt',
+      detail: 'Đồng bộ Thư viện PTIT | Độ khớp 99.1% | Vé tháng hợp lệ | Ô C1-05',
+      zoneId: 'C1',
+      slotCode: 'C1-05',
+      plate: '29H1-925.10'
+    },
+    {
+      type: 'face',
+      methodBadge: 'Khuôn mặt',
+      title: 'Sinh viên B23DCCN176 ra cổng Khu C1 bằng khuôn mặt',
+      detail: 'Không cần quét QR | Barrier mở tự động trong 0.7 giây | Giải phóng ô C1-11',
+      zoneId: 'C1',
+      slotCode: 'C1-11',
+      plate: '29D2-551.83'
+    },
+    {
+      type: 'face',
+      methodBadge: 'Khuôn mặt',
+      title: 'Sinh viên B21DCPT033 vào Khu A2 bằng khuôn mặt',
+      detail: 'Gói Vé tháng sinh trắc học | Độ khớp 98.8% | Gợi ý ô A2-12',
+      zoneId: 'A2',
+      slotCode: 'A2-12',
+      plate: '29G1-618.49'
+    }
+  ],
+  ai: [
+    {
+      type: 'ai',
+      methodBadge: 'Camera AI',
+      title: 'Camera CAM-A1-01 cập nhật thêm 2 ô trống',
+      detail: 'Máy chủ AI PTIT Vision phát hiện 2 xe rời bãi tại dãy A1-01 đến A1-06',
+      zoneId: 'A1',
+      slotCode: 'A1-03',
+      plate: 'Hệ thống AI'
+    },
+    {
+      type: 'ai',
+      methodBadge: 'Camera AI',
+      title: 'Camera CAM-A2-02 ghi nhận mật độ tăng nhẹ',
+      detail: 'Khu A2 cạnh Thư viện còn 9 ô trống | Độ tin cậy nhận diện 97.6%',
+      zoneId: 'A2',
+      slotCode: 'A2-04',
+      plate: 'Hệ thống AI'
+    },
+    {
+      type: 'ai',
+      methodBadge: 'Camera AI',
+      title: 'Camera CAM-C1-01 phát hiện chỗ trống tầng hầm',
+      detail: 'Khu C1 ưu tiên vé tháng vừa trống ô C1-08 | Đồng bộ 32 ms',
+      zoneId: 'C1',
+      slotCode: 'C1-08',
+      plate: 'Hệ thống AI'
+    }
+  ],
+  payment: [
+    {
+      type: 'payment',
+      methodBadge: 'VietQR',
+      title: 'Gia hạn Vé tháng sinh viên - Xe số',
+      detail: 'Sinh viên B23DCKH051 thanh toán VietQR 100.000 đ | Kích hoạt quét khuôn mặt',
+      zoneId: 'A1',
+      slotCode: '',
+      plate: '29B1-740.15'
+    },
+    {
+      type: 'priority',
+      methodBadge: 'Phòng CTSV',
+      title: 'Phê duyệt vé ưu đãi hoàn cảnh đặc biệt',
+      detail: 'Giảm 50% phí vé tháng cho sinh viên B24DCCN094 theo hồ sơ CTSV PTIT',
+      zoneId: 'A1',
+      slotCode: '',
+      plate: '29E2-119.80'
+    }
+  ]
+};
+
 export function createDefaultState() {
   const now = new Date();
   const ticketStart = addDays(now, -2);
@@ -25,7 +166,7 @@ export function createDefaultState() {
       pCoin: 120
     },
     priority: {
-      status: 'none', // 'none' | 'approved'
+      status: 'none',
       optionId: '',
       optionLabel: 'Sinh viên tiêu chuẩn',
       discountRate: 0,
@@ -67,27 +208,85 @@ export function createDefaultState() {
       enteredAt: '',
       method: ''
     },
+    activityAutoSim: true,
     logs: [
+      {
+        id: 'LOG-06',
+        type: 'face',
+        scope: 'campus',
+        methodBadge: 'Khuôn mặt',
+        title: 'Sinh viên B22DCVT089 qua cổng bằng khuôn mặt',
+        detail: 'Đồng bộ Thư viện PTIT | Độ khớp 99.1% | Khu C1 - Ô C1-05',
+        zoneId: 'C1',
+        slotCode: 'C1-05',
+        plate: '29H1-925.10',
+        timeLabel: '2 phút trước',
+        isNew: false
+      },
+      {
+        id: 'LOG-05',
+        type: 'ai',
+        scope: 'campus',
+        methodBadge: 'Camera AI',
+        title: 'Camera CAM-A1-01 phát hiện thêm 2 ô trống',
+        detail: 'Máy chủ AI PTIT Vision cập nhật trạng thái dãy A1-01 đến A1-06',
+        zoneId: 'A1',
+        slotCode: 'A1-03',
+        plate: 'Hệ thống AI',
+        timeLabel: '5 phút trước',
+        isNew: false
+      },
+      {
+        id: 'LOG-04',
+        type: 'entry',
+        scope: 'campus',
+        methodBadge: 'QR động',
+        title: 'Sinh viên B23DCAT045 vào cổng Khu A2',
+        detail: 'Quét thẻ QR động 30s | Camera AI chỉ dẫn đỗ tại ô A2-04',
+        zoneId: 'A2',
+        slotCode: 'A2-04',
+        plate: '29E1-714.22',
+        timeLabel: '9 phút trước',
+        isNew: false
+      },
       {
         id: 'LOG-03',
         type: 'exit',
+        scope: 'mine',
+        methodBadge: 'QR động',
         title: 'Ra cổng Khu A1 - Thành công',
-        detail: 'Quét thẻ QR động | Biển số 29E2-482.19 | Ô A1-08',
-        timeLabel: 'Hôm qua, 17:42'
+        detail: 'Quét thẻ QR động | Biển số 29E2-482.19 | Giải phóng ô A1-08',
+        zoneId: 'A1',
+        slotCode: 'A1-08',
+        plate: '29E2-482.19',
+        timeLabel: 'Hôm qua, 17:42',
+        isNew: false
       },
       {
         id: 'LOG-02',
         type: 'entry',
+        scope: 'mine',
+        methodBadge: 'QR động',
         title: 'Vào cổng Khu A1 - Thành công',
         detail: 'Quét thẻ QR động | Camera AI nhận diện ô A1-08',
-        timeLabel: 'Hôm qua, 07:25'
+        zoneId: 'A1',
+        slotCode: 'A1-08',
+        plate: '29E2-482.19',
+        timeLabel: 'Hôm qua, 07:25',
+        isNew: false
       },
       {
         id: 'LOG-01',
         type: 'payment',
+        scope: 'mine',
+        methodBadge: 'VietQR',
         title: 'Mua Vé tuần sinh viên PTIT',
         detail: 'Thanh toán VietQR thành công | 25.000 đ',
-        timeLabel: `${formatDateVN(ticketStart)} - 08:15`
+        zoneId: 'A1',
+        slotCode: '',
+        plate: '29E2-482.19',
+        timeLabel: `${formatDateVN(ticketStart)} - 08:15`,
+        isNew: false
       }
     ]
   };
@@ -113,8 +312,9 @@ function loadState() {
         }
       },
       parkingSession: { ...def.parkingSession, ...(parsed.parkingSession || {}) },
+      activityAutoSim: typeof parsed.activityAutoSim === 'boolean' ? parsed.activityAutoSim : def.activityAutoSim,
       tickets: Array.isArray(parsed.tickets) ? parsed.tickets : def.tickets,
-      logs: Array.isArray(parsed.logs) ? parsed.logs : def.logs
+      logs: Array.isArray(parsed.logs) ? parsed.logs.map(normalizeLog) : def.logs
     };
   } catch {
     return createDefaultState();
@@ -125,6 +325,7 @@ class Store {
   constructor() {
     this.state = loadState();
     this.listeners = new Set();
+    this.simCursor = 0;
   }
 
   subscribe(fn) {
@@ -143,6 +344,47 @@ class Store {
   notify() {
     this.persist();
     for (const fn of this.listeners) fn(this.state);
+  }
+
+  pushLog(entry) {
+    this.state.logs = this.state.logs.map((item) => ({ ...item, isNew: false }));
+    this.state.logs.unshift(
+      normalizeLog({
+        id: `LOG-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        timeLabel: `Hôm nay, ${formatTimeVN(new Date()).slice(0, 5)}`,
+        isNew: true,
+        ...entry
+      })
+    );
+    if (this.state.logs.length > 30) {
+      this.state.logs.length = 30;
+    }
+  }
+
+  toggleActivityAutoSim() {
+    this.state.activityAutoSim = !this.state.activityAutoSim;
+    this.notify();
+    return this.state.activityAutoSim;
+  }
+
+  simulateActivityEvent(kind = 'auto') {
+    const groups = ['qr', 'face', 'ai', 'payment'];
+    let pickedKind = kind;
+    if (kind === 'auto') {
+      pickedKind = groups[this.simCursor % groups.length];
+      this.simCursor += 1;
+    }
+    const pool = CAMPUS_SIM_TEMPLATES[pickedKind] || CAMPUS_SIM_TEMPLATES.qr;
+    const tpl = pool[(this.simCursor + Math.floor(Math.random() * pool.length)) % pool.length];
+    this.simCursor += 1;
+
+    this.pushLog({
+      ...tpl,
+      scope: 'campus',
+      timeLabel: `Hôm nay, ${formatTimeVN(new Date())}`
+    });
+    this.notify();
+    return this.state.logs[0];
   }
 
   getActiveTicket() {
@@ -203,12 +445,13 @@ class Store {
       documentName: documentName || 'Giay_xac_nhan_CTSV_PTIT.pdf',
       approvedAt: new Date().toISOString()
     };
-    this.state.logs.unshift({
-      id: `LOG-${Date.now()}`,
+    this.pushLog({
       type: 'priority',
+      scope: 'mine',
+      methodBadge: 'Phòng CTSV',
       title: `Duyệt diện ưu tiên: ${opt.label}`,
       detail: `${opt.discountText} | Minh chứng: ${this.state.priority.documentName}`,
-      timeLabel: `Hôm nay, ${formatTimeVN(new Date()).slice(0, 5)}`
+      plate: this.state.student.plate
     });
     this.notify();
   }
@@ -220,7 +463,6 @@ class Store {
     const end = addDays(now, pkg.durationDays);
     const finalPrice = this.getTicketPrice(pkg);
 
-    // Đánh dấu các vé cũ cùng loại là đã thay thế nếu mua vé tháng mới
     if (pkg.isMonthly) {
       this.state.tickets = this.state.tickets.map((t) =>
         t.status === 'active' && t.isMonthly ? { ...t, status: 'replaced' } : t
@@ -247,12 +489,13 @@ class Store {
     }
 
     this.state.student.pCoin += pkg.isMonthly ? 20 : 5;
-    this.state.logs.unshift({
-      id: `LOG-${Date.now()}`,
+    this.pushLog({
       type: 'payment',
+      scope: 'mine',
+      methodBadge: paymentMethodLabel.includes('VietQR') ? 'VietQR' : 'Thanh toán',
       title: `Mua ${pkg.title}`,
       detail: `${paymentMethodLabel} | ${formatCurrency(finalPrice)} | Hạn đến ${formatDateVN(end)}`,
-      timeLabel: `Hôm nay, ${formatTimeVN(now).slice(0, 5)}`
+      plate: this.state.student.plate
     });
     this.notify();
     return newTicket;
@@ -269,12 +512,13 @@ class Store {
       confidenceScore: 98.7,
       gateEnabled: Boolean(this.getActiveMonthlyTicket())
     };
-    this.state.logs.unshift({
-      id: `LOG-${Date.now()}`,
+    this.pushLog({
       type: 'face',
+      scope: 'mine',
+      methodBadge: 'Thư viện PTIT',
       title: 'Đăng ký khuôn mặt thành công (Liên kết Thư viện PTIT)',
       detail: `Mã đồng bộ: ${this.state.faceAuth.syncCode} | Độ khớp mẫu: 98.7%`,
-      timeLabel: `Hôm nay, ${formatTimeVN(now).slice(0, 5)}`
+      plate: this.state.student.plate
     });
     this.notify();
   }
@@ -287,8 +531,8 @@ class Store {
   }
 
   toggleGatePass(methodLabel, zoneId, slotCode) {
+    const isFace = methodLabel.toLowerCase().includes('khuôn mặt');
     const now = new Date();
-    const hhmm = formatTimeVN(now).slice(0, 5);
     if (!this.state.parkingSession.isParked) {
       this.state.parkingSession = {
         isParked: true,
@@ -297,12 +541,15 @@ class Store {
         enteredAt: now.toISOString(),
         method: methodLabel
       };
-      this.state.logs.unshift({
-        id: `LOG-${Date.now()}`,
-        type: 'entry',
+      this.pushLog({
+        type: isFace ? 'face' : 'entry',
+        scope: 'mine',
+        methodBadge: isFace ? 'Khuôn mặt' : 'QR động',
         title: `Vào cổng Khu ${zoneId} - Mở barrier`,
         detail: `${methodLabel} | Biển số ${this.state.student.plate} | Ô ${slotCode}`,
-        timeLabel: `Hôm nay, ${hhmm}`
+        zoneId,
+        slotCode,
+        plate: this.state.student.plate
       });
       this.notify();
       return { action: 'in', zoneId, slotCode };
@@ -317,12 +564,15 @@ class Store {
       enteredAt: '',
       method: ''
     };
-    this.state.logs.unshift({
-      id: `LOG-${Date.now()}`,
-      type: 'exit',
+    this.pushLog({
+      type: isFace ? 'face' : 'exit',
+      scope: 'mine',
+      methodBadge: isFace ? 'Khuôn mặt' : 'QR động',
       title: `Ra cổng Khu ${prevZone} - Mở barrier`,
       detail: `${methodLabel} | Giải phóng ô ${prevSlot} | Biển số ${this.state.student.plate}`,
-      timeLabel: `Hôm nay, ${hhmm}`
+      zoneId: prevZone,
+      slotCode: prevSlot,
+      plate: this.state.student.plate
     });
     this.notify();
     return { action: 'out', zoneId: prevZone, slotCode: prevSlot };

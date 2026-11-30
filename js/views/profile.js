@@ -2,10 +2,12 @@ import { icon } from '../icons.js';
 import { VEHICLE_TYPES } from '../data.js';
 import { store } from '../store.js';
 import { escapeHtml } from '../utils.js';
+import { renderActivityItem, bindActivityItemClicks } from './activity.js';
 
 export function renderProfileView() {
   const { student, priority, logs, faceAuth } = store.state;
   const activeTicket = store.getActiveTicket();
+  const personalLogs = logs.filter((l) => l.scope === 'mine');
 
   return `
     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
@@ -70,31 +72,13 @@ export function renderProfileView() {
     </section>
 
     <section class="card mb-8">
-      <div class="fw-bold" style="font-size: 13.5px; margin-bottom: 8px;">Nhật ký ra vào & Giao dịch (${logs.length})</div>
-      ${logs
-        .map((log) => {
-          const iconBg =
-            log.type === 'entry'
-              ? 'background: #ECFDF3; color: #15803D;'
-              : log.type === 'exit'
-                ? 'background: #EFF6FF; color: #1D4ED8;'
-                : log.type === 'face'
-                  ? 'background: #FFFBEB; color: #B45309;'
-                  : 'background: #FFF1F0; color: #DE221A;';
-          const iconName =
-            log.type === 'face' ? 'face' : log.type === 'payment' ? 'creditCard' : log.type === 'priority' ? 'shield' : 'qr';
-          return `
-            <div class="list-row">
-              <span class="list-icon" style="${iconBg}">${icon(iconName)}</span>
-              <div class="list-content">
-                <div class="list-title">${escapeHtml(log.title)}</div>
-                <div class="list-sub">${escapeHtml(log.detail)}</div>
-                <div class="text-xs text-muted" style="margin-top: 2px;">${escapeHtml(log.timeLabel)}</div>
-              </div>
-            </div>
-          `;
-        })
-        .join('')}
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <div class="fw-bold" style="font-size: 13.5px;">Nhật ký cá nhân (${personalLogs.length})</div>
+        <button type="button" class="section-link" id="openFullActivityBtn">Bảng mô phỏng (${logs.length})</button>
+      </div>
+      <div class="activity-timeline">
+        ${personalLogs.slice(0, 6).map(renderActivityItem).join('')}
+      </div>
     </section>
 
     <button type="button" class="btn btn-outline btn-block btn-sm" id="resetDemoBtn">
@@ -125,6 +109,13 @@ export function bindProfileEvents(root, app) {
       app.render();
     });
   }
+
+  const fullActBtn = root.querySelector('#openFullActivityBtn');
+  if (fullActBtn) {
+    fullActBtn.addEventListener('click', () => app.navigate('activity'));
+  }
+
+  bindActivityItemClicks(root, app);
 
   const resetBtn = root.querySelector('#resetDemoBtn');
   if (resetBtn) {
