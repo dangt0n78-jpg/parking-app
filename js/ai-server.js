@@ -156,9 +156,10 @@ class AiParkingServer {
       if (s.code === mineCode) return false;
       return mode === 'in' ? !s.occupied : s.occupied;
     });
-    if (candidates.length === 0) return false;
+    if (candidates.length === 0) return null;
 
     const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    const prevLabel = chosen.vehicleLabel;
     chosen.occupied = mode === 'in';
     chosen.vehicleLabel = chosen.occupied
       ? VEHICLE_LABELS[Math.floor(Math.random() * VEHICLE_LABELS.length)]
@@ -172,7 +173,12 @@ class AiParkingServer {
         : `${zone.cameraId}: Phát hiện xe rời ô ${chosen.code} (+1 chỗ trống)`
     );
     this.notify();
-    return true;
+    return {
+      zoneId: zone.id,
+      cameraId: zone.cameraId,
+      code: chosen.code,
+      vehicleLabel: chosen.occupied ? chosen.vehicleLabel : prevLabel
+    };
   }
 
   simulateRandomTick() {

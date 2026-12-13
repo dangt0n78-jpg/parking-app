@@ -204,6 +204,8 @@ export function renderActivityView(app) {
         <button type="button" class="btn btn-secondary btn-sm" data-sim-kind="qr">+ Qua cổng QR</button>
         <button type="button" class="btn btn-outline btn-sm" data-sim-kind="face">+ Quét khuôn mặt</button>
         <button type="button" class="btn btn-outline btn-sm" data-sim-kind="ai">+ Camera AI</button>
+        <button type="button" class="btn btn-outline btn-sm" data-sim-kind="payment">+ Thanh toán</button>
+        <button type="button" class="btn btn-primary btn-sm" id="openCustomActivityBtn">+ Ghi vào nhật ký</button>
       </div>
     </section>
 
@@ -263,5 +265,101 @@ export function bindActivityEvents(root, app) {
     });
   });
 
+  const customBtn = root.querySelector('#openCustomActivityBtn');
+  if (customBtn) {
+    customBtn.addEventListener('click', () => openCustomActivityModal(app));
+  }
+
   bindActivityItemClicks(root, app);
+}
+
+export function openCustomActivityModal(app) {
+  const { student } = store.state;
+  const html = `
+    <div class="modal-header">
+      <h3 class="modal-title">Thêm hoạt động vào nhật ký</h3>
+      <button type="button" class="modal-close" data-close-modal>${icon('close')}</button>
+    </div>
+
+    <form id="customActivityForm">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div class="field-group">
+          <label class="field-label" for="actTypeSelect">Loại hoạt động</label>
+          <select class="field-select" id="actTypeSelect">
+            <option value="entry">Vào cổng QR động</option>
+            <option value="exit">Ra cổng QR động</option>
+            <option value="face">Quét khuôn mặt</option>
+            <option value="ai">Camera AI ô trống</option>
+            <option value="payment">Thanh toán vé</option>
+            <option value="priority">Ưu đãi CTSV</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="actScopeSelect">Phạm vi</label>
+          <select class="field-select" id="actScopeSelect">
+            <option value="mine">Của tôi</option>
+            <option value="campus">Toàn bãi xe</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div class="field-group">
+          <label class="field-label" for="actZoneSelect">Khu vực</label>
+          <select class="field-select" id="actZoneSelect">
+            <option value="A1">Khu A1 - Cổng chính</option>
+            <option value="A2">Khu A2 - Thư viện</option>
+            <option value="B1">Khu B1 - Nhà A3</option>
+            <option value="C1">Khu C1 - Hầm A1</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="actSlotInput">Mã ô đỗ (nếu có)</label>
+          <input class="field-input" id="actSlotInput" value="A1-08" placeholder="VD: A1-08" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="actTitleInput">Tiêu đề hoạt động</label>
+        <input class="field-input" id="actTitleInput" value="Vào cổng Khu A1 - Quét thẻ QR động" required />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="actDetailInput">Nội dung chi tiết</label>
+        <input class="field-input" id="actDetailInput" value="Biển số ${escapeHtml(student.plate)} | Kiểm soát barrier thành công" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        ${icon('check')}
+        <span>Lưu vào nhật ký hoạt động</span>
+      </button>
+    </form>
+  `;
+
+  app.openModal(html, (sheet) => {
+    const form = sheet.querySelector('#customActivityForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = sheet.querySelector('#actTypeSelect').value;
+      const scope = sheet.querySelector('#actScopeSelect').value;
+      const zoneId = sheet.querySelector('#actZoneSelect').value;
+      const slotCode = sheet.querySelector('#actSlotInput').value.trim().toUpperCase();
+      const title = sheet.querySelector('#actTitleInput').value.trim();
+      const detail = sheet.querySelector('#actDetailInput').value.trim();
+      if (!title) return;
+
+      store.addCustomActivity({
+        type,
+        scope,
+        title,
+        detail,
+        zoneId,
+        slotCode,
+        plate: scope === 'mine' ? student.plate : 'Hệ thống PTIT'
+      });
+      app.closeModal();
+      app.showToast('Đã thêm hoạt động mới vào nhật ký', 'success');
+      app.render();
+    });
+  });
 }

@@ -77,7 +77,7 @@ export function renderProfileView() {
         <button type="button" class="section-link" id="openFullActivityBtn">Bảng mô phỏng (${logs.length})</button>
       </div>
       <div class="activity-timeline">
-        ${personalLogs.slice(0, 6).map(renderActivityItem).join('')}
+        ${personalLogs.slice(0, 10).map(renderActivityItem).join('')}
       </div>
     </section>
 

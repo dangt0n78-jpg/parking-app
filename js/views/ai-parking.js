@@ -148,16 +148,42 @@ export function bindAiParkingEvents(root, app) {
   const inBtn = root.querySelector('#simCarInBtn');
   if (inBtn) {
     inBtn.addEventListener('click', () => {
-      const ok = aiServer.simulateVehicleDelta(app.selectedZoneId || 'A1', 'in');
-      if (!ok) app.showToast('Khu vực này đã hết ô trống để mô phỏng xe vào', 'warning');
+      const res = aiServer.simulateVehicleDelta(app.selectedZoneId || 'A1', 'in');
+      if (!res) {
+        app.showToast('Khu vực này đã hết ô trống để mô phỏng xe vào', 'warning');
+        return;
+      }
+      store.addCustomActivity({
+        type: 'ai',
+        scope: 'campus',
+        methodBadge: 'Camera AI',
+        title: `Camera ${res.cameraId} phát hiện xe vào ô ${res.code}`,
+        detail: `Nhận diện ${res.vehicleLabel} đỗ vào Khu ${res.zoneId} | Đồng bộ máy chủ AI`,
+        zoneId: res.zoneId,
+        slotCode: res.code,
+        plate: res.vehicleLabel
+      });
     });
   }
 
   const outBtn = root.querySelector('#simCarOutBtn');
   if (outBtn) {
     outBtn.addEventListener('click', () => {
-      const ok = aiServer.simulateVehicleDelta(app.selectedZoneId || 'A1', 'out');
-      if (!ok) app.showToast('Khu vực này đang trống hoàn toàn', 'warning');
+      const res = aiServer.simulateVehicleDelta(app.selectedZoneId || 'A1', 'out');
+      if (!res) {
+        app.showToast('Khu vực này đang trống hoàn toàn', 'warning');
+        return;
+      }
+      store.addCustomActivity({
+        type: 'ai',
+        scope: 'campus',
+        methodBadge: 'Camera AI',
+        title: `Camera ${res.cameraId} giải phóng ô ${res.code}`,
+        detail: `${res.vehicleLabel} vừa rời Khu ${res.zoneId} | Cộng thêm 1 chỗ trống`,
+        zoneId: res.zoneId,
+        slotCode: res.code,
+        plate: 'Hệ thống AI'
+      });
     });
   }
 }

@@ -67,6 +67,33 @@ const CAMPUS_SIM_TEMPLATES = {
       zoneId: 'B1',
       slotCode: 'B1-07',
       plate: 'Xe đạp điện'
+    },
+    {
+      type: 'exit',
+      methodBadge: 'QR động',
+      title: 'Sinh viên B22DCKT068 ra cổng Khu A1',
+      detail: 'Quét thẻ QR lượt thành công | Giải phóng ô A1-22 | Biển số 29B1-418.92',
+      zoneId: 'A1',
+      slotCode: 'A1-22',
+      plate: '29B1-418.92'
+    },
+    {
+      type: 'entry',
+      methodBadge: 'QR động',
+      title: 'Sinh viên B23DCVT142 vào Khu A2',
+      detail: 'Quét mã QR tại trạm cổng phụ | Gợi ý đỗ ô A2-18 | Biển số 29T1-509.31',
+      zoneId: 'A2',
+      slotCode: 'A2-18',
+      plate: '29T1-509.31'
+    },
+    {
+      type: 'exit',
+      methodBadge: 'QR động',
+      title: 'Sinh viên B24DCCN201 ra cổng Khu B1',
+      detail: 'Vé tháng xe đạp | Giải phóng ô B1-14 | Thời gian gửi 3 giờ 20 phút',
+      zoneId: 'B1',
+      slotCode: 'B1-14',
+      plate: 'Xe đạp thể thao'
     }
   ],
   face: [
@@ -96,6 +123,33 @@ const CAMPUS_SIM_TEMPLATES = {
       zoneId: 'A2',
       slotCode: 'A2-12',
       plate: '29G1-618.49'
+    },
+    {
+      type: 'face',
+      methodBadge: 'Khuôn mặt',
+      title: 'Sinh viên B22DCAT097 vào hầm Khu C1 bằng khuôn mặt',
+      detail: 'Xác thực sinh trắc học LIB-PTIT | Độ khớp 99.3% | Ô C1-09',
+      zoneId: 'C1',
+      slotCode: 'C1-09',
+      plate: '29C1-843.25'
+    },
+    {
+      type: 'face',
+      methodBadge: 'Khuôn mặt',
+      title: 'Sinh viên B23DCQT019 ra cổng Khu A1 bằng khuôn mặt',
+      detail: 'Vé học kỳ sinh viên | Mở barrier tự động | Giải phóng ô A1-10',
+      zoneId: 'A1',
+      slotCode: 'A1-10',
+      plate: '29E2-674.08'
+    },
+    {
+      type: 'face',
+      methodBadge: 'Khuôn mặt',
+      title: 'Sinh viên B24DCKH074 qua cổng Khu A2 bằng khuôn mặt',
+      detail: 'Đối chiếu mẫu Thư viện Tầng 2 Nhà A2 | Độ khớp 98.9% | Ô A2-07',
+      zoneId: 'A2',
+      slotCode: 'A2-07',
+      plate: '29L1-390.12'
     }
   ],
   ai: [
@@ -125,6 +179,33 @@ const CAMPUS_SIM_TEMPLATES = {
       zoneId: 'C1',
       slotCode: 'C1-08',
       plate: 'Hệ thống AI'
+    },
+    {
+      type: 'ai',
+      methodBadge: 'Camera AI',
+      title: 'Camera CAM-B1-01 hoàn tất quét phân khu B1',
+      detail: 'Xác nhận 11 ô trống khu sân sau Nhà A3 | Độ chính xác 98.4%',
+      zoneId: 'B1',
+      slotCode: 'B1-05',
+      plate: 'Hệ thống AI'
+    },
+    {
+      type: 'ai',
+      methodBadge: 'Camera AI',
+      title: 'Camera CAM-A1-01 cảnh báo giờ cao điểm ca sáng',
+      detail: 'Lưu lượng xe vào Khu A1 tăng 18% | Gợi ý sinh viên chuyển sang Khu B1',
+      zoneId: 'A1',
+      slotCode: 'A1-19',
+      plate: 'Hệ thống AI'
+    },
+    {
+      type: 'ai',
+      methodBadge: 'Camera AI',
+      title: 'Camera CAM-A2-02 phát hiện ô A2-15 vừa trống',
+      detail: 'Xe rời vị trí cạnh Hội trường | Đã đẩy dữ liệu về ứng dụng trong 29 ms',
+      zoneId: 'A2',
+      slotCode: 'A2-15',
+      plate: 'Hệ thống AI'
     }
   ],
   payment: [
@@ -145,6 +226,42 @@ const CAMPUS_SIM_TEMPLATES = {
       zoneId: 'A1',
       slotCode: '',
       plate: '29E2-119.80'
+    },
+    {
+      type: 'payment',
+      methodBadge: 'VietQR',
+      title: 'Mua mới Vé học kỳ sinh viên (4 tháng)',
+      detail: 'Sinh viên B22DCCN305 thanh toán 520.000 đ | Cộng 20 điểm P-Coin',
+      zoneId: 'C1',
+      slotCode: '',
+      plate: '29M1-882.45'
+    },
+    {
+      type: 'priority',
+      methodBadge: 'Phòng CTSV',
+      title: 'Cấp vé trợ giá miễn 100% hộ nghèo',
+      detail: 'Sinh viên B23DCVT118 hoàn tất minh chứng Phòng CTSV | Hạn sử dụng 30 ngày',
+      zoneId: 'A2',
+      slotCode: '',
+      plate: '29X1-214.07'
+    },
+    {
+      type: 'payment',
+      methodBadge: 'Ví PTIT',
+      title: 'Mua Vé tuần sinh viên qua Ví điện tử',
+      detail: 'Sinh viên B24DCDT063 thanh toán 25.000 đ | Kích hoạt thẻ QR động',
+      zoneId: 'B1',
+      slotCode: '',
+      plate: 'Xe máy điện'
+    },
+    {
+      type: 'payment',
+      methodBadge: 'VietQR',
+      title: 'Đăng ký Vé tháng xe tay ga kèm quét mặt',
+      detail: 'Sinh viên B22DCAT155 thanh toán 150.000 đ | Mở khóa barrier Khu C1',
+      zoneId: 'C1',
+      slotCode: '',
+      plate: '29E2-903.11'
     }
   ]
 };
@@ -209,9 +326,10 @@ export function createDefaultState() {
       method: ''
     },
     activityAutoSim: true,
+    seedVersion: 2,
     logs: [
       {
-        id: 'LOG-06',
+        id: 'LOG-16',
         type: 'face',
         scope: 'campus',
         methodBadge: 'Khuôn mặt',
@@ -224,7 +342,7 @@ export function createDefaultState() {
         isNew: false
       },
       {
-        id: 'LOG-05',
+        id: 'LOG-15',
         type: 'ai',
         scope: 'campus',
         methodBadge: 'Camera AI',
@@ -237,7 +355,7 @@ export function createDefaultState() {
         isNew: false
       },
       {
-        id: 'LOG-04',
+        id: 'LOG-14',
         type: 'entry',
         scope: 'campus',
         methodBadge: 'QR động',
@@ -250,7 +368,85 @@ export function createDefaultState() {
         isNew: false
       },
       {
-        id: 'LOG-03',
+        id: 'LOG-13',
+        type: 'payment',
+        scope: 'campus',
+        methodBadge: 'VietQR',
+        title: 'Sinh viên B22DCCN305 mua Vé học kỳ',
+        detail: 'Thanh toán VietQR 520.000 đ | Kích hoạt đồng thời quét khuôn mặt',
+        zoneId: 'C1',
+        slotCode: '',
+        plate: '29M1-882.45',
+        timeLabel: '14 phút trước',
+        isNew: false
+      },
+      {
+        id: 'LOG-12',
+        type: 'ai',
+        scope: 'campus',
+        methodBadge: 'Camera AI',
+        title: 'Camera CAM-C1-01 cập nhật ô trống tầng hầm',
+        detail: 'Khu C1 vừa giải phóng ô C1-08 | Độ trễ đồng bộ 31 ms',
+        zoneId: 'C1',
+        slotCode: 'C1-08',
+        plate: 'Hệ thống AI',
+        timeLabel: '18 phút trước',
+        isNew: false
+      },
+      {
+        id: 'LOG-11',
+        type: 'priority',
+        scope: 'campus',
+        methodBadge: 'Phòng CTSV',
+        title: 'Duyệt hồ sơ ưu đãi cho sinh viên B24DCCN094',
+        detail: 'Áp dụng giảm 50% vé tháng theo diện hộ cận nghèo Phòng CTSV',
+        zoneId: 'A1',
+        slotCode: '',
+        plate: '29E2-119.80',
+        timeLabel: '26 phút trước',
+        isNew: false
+      },
+      {
+        id: 'LOG-10',
+        type: 'exit',
+        scope: 'mine',
+        methodBadge: 'QR động',
+        title: 'Ra cổng Khu A2 - Hoàn tất lượt gửi trưa',
+        detail: 'Quét mã QR tại trạm cổng phụ | Thời gian gửi 4 giờ 10 phút | Ô A2-11',
+        zoneId: 'A2',
+        slotCode: 'A2-11',
+        plate: '29E2-482.19',
+        timeLabel: 'Hôm nay, 11:50',
+        isNew: false
+      },
+      {
+        id: 'LOG-09',
+        type: 'ai',
+        scope: 'mine',
+        methodBadge: 'Camera AI',
+        title: 'Camera AI gợi ý vị trí đỗ Khu A2',
+        detail: 'Hệ thống chỉ dẫn vào ô trống A2-11 gần Thư viện & Hội trường',
+        zoneId: 'A2',
+        slotCode: 'A2-11',
+        plate: '29E2-482.19',
+        timeLabel: 'Hôm nay, 07:41',
+        isNew: false
+      },
+      {
+        id: 'LOG-08',
+        type: 'entry',
+        scope: 'mine',
+        methodBadge: 'QR động',
+        title: 'Vào cổng Khu A2 - Ca học sáng',
+        detail: 'Quét thẻ QR động 30s tại barrier | Biển số 29E2-482.19',
+        zoneId: 'A2',
+        slotCode: 'A2-11',
+        plate: '29E2-482.19',
+        timeLabel: 'Hôm nay, 07:40',
+        isNew: false
+      },
+      {
+        id: 'LOG-07',
         type: 'exit',
         scope: 'mine',
         methodBadge: 'QR động',
@@ -263,7 +459,7 @@ export function createDefaultState() {
         isNew: false
       },
       {
-        id: 'LOG-02',
+        id: 'LOG-06',
         type: 'entry',
         scope: 'mine',
         methodBadge: 'QR động',
@@ -276,16 +472,68 @@ export function createDefaultState() {
         isNew: false
       },
       {
-        id: 'LOG-01',
+        id: 'LOG-05',
+        type: 'payment',
+        scope: 'mine',
+        methodBadge: 'P-Coin',
+        title: 'Nhận thưởng +15 P-Coin gửi xe xanh PTIT',
+        detail: 'Hoàn thành 5 lượt gửi xe đúng giờ trong tuần | Tổng 120 P-Coin',
+        zoneId: 'A1',
+        slotCode: '',
+        plate: '29E2-482.19',
+        timeLabel: 'Hôm qua, 07:25',
+        isNew: false
+      },
+      {
+        id: 'LOG-04',
+        type: 'exit',
+        scope: 'mine',
+        methodBadge: 'QR động',
+        title: 'Ra cổng Khu B1 - Sân sau Nhà A3',
+        detail: 'Quét thẻ QR tại barrier | Giải phóng ô B1-06 | Biển số 29E2-482.19',
+        zoneId: 'B1',
+        slotCode: 'B1-06',
+        plate: '29E2-482.19',
+        timeLabel: '2 ngày trước, 16:30',
+        isNew: false
+      },
+      {
+        id: 'LOG-03',
+        type: 'entry',
+        scope: 'mine',
+        methodBadge: 'QR động',
+        title: 'Vào cổng Khu B1 - Thực hành phòng máy',
+        detail: 'Khu A1 đông nên hệ thống điều hướng sang Khu B1 | Ô B1-06',
+        zoneId: 'B1',
+        slotCode: 'B1-06',
+        plate: '29E2-482.19',
+        timeLabel: '2 ngày trước, 12:55',
+        isNew: false
+      },
+      {
+        id: 'LOG-02',
         type: 'payment',
         scope: 'mine',
         methodBadge: 'VietQR',
         title: 'Mua Vé tuần sinh viên PTIT',
-        detail: 'Thanh toán VietQR thành công | 25.000 đ',
+        detail: 'Thanh toán VietQR thành công | 25.000 đ | Hạn 7 ngày',
         zoneId: 'A1',
         slotCode: '',
         plate: '29E2-482.19',
         timeLabel: `${formatDateVN(ticketStart)} - 08:15`,
+        isNew: false
+      },
+      {
+        id: 'LOG-01',
+        type: 'payment',
+        scope: 'mine',
+        methodBadge: 'VietQR',
+        title: 'Thanh toán Vé lượt sinh viên (Xe máy)',
+        detail: 'Thanh toán VietQR 3.000 đ trước khi nâng cấp lên Vé tuần',
+        zoneId: 'A1',
+        slotCode: '',
+        plate: '29E2-482.19',
+        timeLabel: `${formatDateVN(addDays(now, -4))} - 07:10`,
         isNew: false
       }
     ]
@@ -298,9 +546,16 @@ function loadState() {
     if (!raw) return createDefaultState();
     const parsed = JSON.parse(raw);
     const def = createDefaultState();
+    let mergedLogs = Array.isArray(parsed.logs) ? parsed.logs.map(normalizeLog) : def.logs;
+    if ((parsed.seedVersion || 1) < 2) {
+      const existingTitles = new Set(mergedLogs.map((l) => l.title));
+      const extraSeeds = def.logs.filter((l) => !existingTitles.has(l.title));
+      mergedLogs = [...mergedLogs, ...extraSeeds].slice(0, 50);
+    }
     return {
       ...def,
       ...parsed,
+      seedVersion: 2,
       student: { ...def.student, ...(parsed.student || {}) },
       priority: { ...def.priority, ...(parsed.priority || {}) },
       faceAuth: {
@@ -314,7 +569,7 @@ function loadState() {
       parkingSession: { ...def.parkingSession, ...(parsed.parkingSession || {}) },
       activityAutoSim: typeof parsed.activityAutoSim === 'boolean' ? parsed.activityAutoSim : def.activityAutoSim,
       tickets: Array.isArray(parsed.tickets) ? parsed.tickets : def.tickets,
-      logs: Array.isArray(parsed.logs) ? parsed.logs.map(normalizeLog) : def.logs
+      logs: mergedLogs
     };
   } catch {
     return createDefaultState();
@@ -356,9 +611,18 @@ class Store {
         ...entry
       })
     );
-    if (this.state.logs.length > 30) {
-      this.state.logs.length = 30;
+    if (this.state.logs.length > 50) {
+      this.state.logs.length = 50;
     }
+  }
+
+  addCustomActivity(entry) {
+    this.pushLog({
+      timeLabel: `Hôm nay, ${formatTimeVN(new Date())}`,
+      ...entry
+    });
+    this.notify();
+    return this.state.logs[0];
   }
 
   toggleActivityAutoSim() {
